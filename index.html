@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tobiask | Game Developer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fondo animado con rayos rojos -->
+    <canvas id="lienzo-rayos"></canvas>
+
+    <!-- Barra superior minimalista -->
+    <nav class="navbar">
+        <div class="logo">TOBIASK<span>_DEV</span></div>
+        <div class="links">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Estructura principal en 2 columnas (Izquierda fija + Derecha proyectos) -->
+    <div class="layout-principal">
+
+        <!-- COLUMNA IZQUIERDA: Tu perfil fijo -->
+        <aside class="panel-perfil">
+            <div class="avatar-box">
+                <span class="inicial">T</span>
+            </div>
+            <div class="estado"><span class="punto"></span> Disponible para proyectos</div>
+            <h1>Tobias Rojas</h1>
+            <p class="bio">Soy estudiante de la Licenciatura en Producción y Desarrollo de Videojuegos en la Universidad Nacional de Jose.C.Paz. Durante en esta cursada trabaje en 3 proyectos distintos, me gustaria seguir haciendo mas proyectos en el futuro</p>
+            
+            <div class="habilidades">
+                <h3>Herramientas</h3>
+                <div class="lista-skills">
+                    <span>Scratch</span>
+                    <span>RPG Maker</span>
+                    <span>Unity</span>
+                    <span>C#</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- COLUMNA DERECHA: Tus 3 proyectos en Drive -->
+        <main id="proyectos" class="panel-proyectos">
+            <h2 class="titulo-seccion"><span>//</span> MIS PROYECTOS</h2>
+
+            <!-- PROYECTO 1: SCRATCH -->
+            <article class="proyecto-card">
+                <div class="card-top">
+                    <span class="numero">01</span>
+                    <span class="motor-tag">SCRATCH</span>
+                </div>
+                <h3>Juego en Scratch</h3>
+                <p>Desarrollo enfocado en lógica de programación, colisiones y mecánicas arcade dinámicas creadas mediante bloques.</p>
+                <div class="card-footer">
+                    <!-- REEMPLAZA EL # CON EL LINK DE TU DRIVE DE SCRATCH -->
+                    <a href="https://drive.google.com/drive/folders/1TAUKWid0TszFMNVEifnqYPs9IodKQiye?usp=sharing" target="_blank" class="boton-proyecto">
+                        Abrir en Google Drive <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROYECTO 2: RPG MAKER -->
+            <article class="proyecto-card">
+                <div class="card-top">
+                    <span class="numero">02</span>
+                    <span class="motor-tag">RPG MAKER</span>
+                </div>
+                <h3>Aventura en RPG Maker</h3>
+                <p>Videojuego de rol con diseño de mapas propios, eventos interactivos y diálogos</p>
+                <div class="card-footer">
+                    <!-- REEMPLAZA EL # CON EL LINK DE TU DRIVE DE RPG MAKER -->
+                    <a href="https://drive.google.com/drive/folders/1EcqTi2dZhDcrV2rqVmZKQ1XRmTpIEd3a?usp=sharing" target="_blank" class="boton-proyecto">
+                        Abrir en Google Drive <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROYECTO 3: UNITY -->
+            <article class="proyecto-card">
+                <div class="card-top">
+                    <span class="numero">03</span>
+                    <span class="motor-tag">UNITY 3D // C#</span>
+                </div>
+                <h3>Juego de Parkour en Unity</h3>
+                <p>Proyecto 3D programado en C# con físicas personalizadas, control de movimiento fluido y diseño de niveles con obstáculos.</p>
+                <div class="card-footer">
+                    <!-- REEMPLAZA EL # CON EL LINK DE TU DRIVE DE UNITY -->
+                    <a href="https://drive.google.com/drive/folders/1IO6dnAX9jzK2qL1Si-vSFAwbTNvyz4M0?usp=sharing" target="_blank" class="boton-proyecto">
+                        Abrir en Google Drive <span>→</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Pie de página / Contacto -->
+            <footer id="contacto" class="footer-contacto">
+                <p>¿Quieres probar mis juegos o colaborar? Descárgalos directo desde los enlaces de Drive.</p>
+                <small>© 2026 Tobiask - Portafolio de Desarrollo de Videojuegos</small>
+            </footer>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
