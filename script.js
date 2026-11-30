@@ -1,7 +1,28 @@
+// 1. Conecta automáticamente las portadas y botones de YouTube y Drive
+document.querySelectorAll('.proyecto-card').forEach(card => {
+    const ytId = card.getAttribute('data-yt');
+    const driveId = card.getAttribute('data-drive');
+
+    if (ytId) {
+        const ytUrl = 'https://youtube.com' + ytId;
+        card.querySelectorAll('.link-yt').forEach(link => link.href = ytUrl);
+        
+        const img = card.querySelector('.img-yt');
+        if (img) {
+            img.src = 'https://ytimg.com' + ytId + '/hqdefault.jpg';
+        }
+    }
+
+    if (driveId) {
+        const driveUrl = 'https://google.com' + driveId + '?usp=sharing';
+        card.querySelectorAll('.link-drive').forEach(link => link.href = driveUrl);
+    }
+});
+
+// 2. Animación de rayos rojos en el fondo
 const canvas = document.getElementById('lienzo-rayos');
 const ctx = canvas.getContext('2d');
 
-// Ajusta el tamaño del lienzo al tamaño de la ventana
 function ajustarTamano() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -9,46 +30,40 @@ function ajustarTamano() {
 window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
 
-// Función que dibuja un rayo quebrado desde arriba hacia abajo
 function dibujarRayo() {
-    let x = Math.random() * canvas.width; // Posición horizontal aleatoria
-    let y = 0; // Empieza arriba de todo
+    let x = Math.random() * canvas.width;
+    let y = 0;
 
+    ctx.save();
     ctx.beginPath();
     ctx.moveTo(x, y);
 
-    // Configuración visual del rayo rojo neón
     ctx.strokeStyle = '#ff1e1e';
     ctx.lineWidth = 2.5;
     ctx.shadowColor = '#ff0000';
-    ctx.shadowBlur = 20;
+    ctx.shadowBlur = 18;
 
-    // Dibuja el zigzag del rayo hasta llegar abajo
     while (y < canvas.height) {
-        x += (Math.random() - 0.5) * 60; // Desvío aleatorio a izquierda o derecha
-        y += Math.random() * 35 + 10;    // Avance hacia abajo
+        x += (Math.random() - 0.5) * 60;
+        y += Math.random() * 35 + 10;
         ctx.lineTo(x, y);
     }
     ctx.stroke();
+    ctx.restore();
 
-    // Efecto de destello rojo sutil en toda la pantalla cuando cae un rayo
-    ctx.fillStyle = 'rgba(255, 0, 0, 0.08)';
+    ctx.fillStyle = 'rgba(255, 0, 0, 0.06)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
-// Bucle de animación que va borrando suavemente los rayos anteriores
 function animar() {
-    // Pinta un velo negro semitransparente para que el rayo se desvanezca
     ctx.fillStyle = 'rgba(5, 5, 5, 0.18)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Probabilidad de que caiga un rayo nuevo en este fotograma (ajustable)
-    if (Math.random() < 0.04) {
+    if (Math.random() < 0.035) {
         dibujarRayo();
     }
 
     requestAnimationFrame(animar);
 }
 
-// Inicia la animación
 animar();
