@@ -1,23 +1,24 @@
-// 1. Conecta automáticamente las portadas y botones de YouTube y Drive
 document.querySelectorAll('.proyecto-card').forEach(card => {
     const ytId = card.getAttribute('data-yt');
     const driveId = card.getAttribute('data-drive');
+    const proto = 'https:' + '//';
 
     if (ytId) {
-        const ytUrl = 'https://youtube.com' + ytId;
+        const ytUrl = proto + '://youtube.com' + ytId;
         card.querySelectorAll('.link-yt').forEach(link => link.href = ytUrl);
         
         const img = card.querySelector('.img-yt');
         if (img) {
-            img.src = 'https://ytimg.com' + ytId + '/hqdefault.jpg';
+            img.src = proto + '://ytimg.com' + ytId + '/hqdefault.jpg';
         }
     }
 
     if (driveId) {
-        const driveUrl = 'https://google.com' + driveId + '?usp=sharing';
+        const driveUrl = proto + '://google.com' + driveId + '?usp=sharing';
         card.querySelectorAll('.link-drive').forEach(link => link.href = driveUrl);
     }
 });
+
 
 // 2. Animación de rayos rojos en el fondo
 const canvas = document.getElementById('lienzo-rayos');
