@@ -1,23 +1,24 @@
 document.querySelectorAll('.proyecto-card').forEach(card => {
     const ytId = card.getAttribute('data-yt');
     const driveId = card.getAttribute('data-drive');
-    const proto = 'https:' + '//';
+    const p = 'https:' + '//';
 
     if (ytId) {
-        const ytUrl = proto + '://youtube.com' + ytId;
+        const ytUrl = p + 'www.' + 'youtube' + '.com/watch?v=' + ytId;
         card.querySelectorAll('.link-yt').forEach(link => link.href = ytUrl);
         
         const img = card.querySelector('.img-yt');
         if (img) {
-            img.src = proto + '://ytimg.com' + ytId + '/hqdefault.jpg';
+            img.src = p + 'i.' + 'ytimg' + '.com/vi/' + ytId + '/hqdefault.jpg';
         }
     }
 
     if (driveId) {
-        const driveUrl = proto + '://google.com' + driveId + '?usp=sharing';
+        const driveUrl = p + 'drive.' + 'google' + '.com/drive/folders/' + driveId + '?usp=sharing';
         card.querySelectorAll('.link-drive').forEach(link => link.href = driveUrl);
     }
 });
+
 
 
 // 2. Animación de rayos rojos en el fondo
