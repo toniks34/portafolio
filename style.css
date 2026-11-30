@@ -55,7 +55,7 @@ body {
     margin-left: 25px;
     font-weight: 600;
     font-size: 0.95em;
-    transition: color 0.2s;
+    transition: color 0.2s, text-shadow 0.2s;
 }
 
 .links a:hover {
@@ -63,13 +63,13 @@ body {
     text-shadow: 0 0 8px #ff1e1e;
 }
 
-/* Diseño de 2 columnas (Izquierda fija, Derecha proyectos) */
+/* Diseño de 2 columnas */
 .layout-principal {
     display: flex;
     max-width: 1200px;
     margin: 50px auto;
     padding: 0 25px;
-    gap: 60px;
+    gap: 50px;
     align-items: flex-start;
 }
 
@@ -78,8 +78,9 @@ body {
     flex: 1;
     max-width: 360px;
     position: sticky;
-    top: 100px; /* Se queda fijo al bajar */
-    background: rgba(12, 0, 0, 0.8);
+    top: 100px;
+    background: rgba(12, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
     border: 1px solid rgba(255, 30, 30, 0.4);
     border-radius: 16px;
     padding: 30px;
@@ -111,6 +112,7 @@ body {
     font-size: 0.8em;
     color: #ff8080;
     background: rgba(255, 30, 30, 0.1);
+    border: 1px solid rgba(255, 30, 30, 0.2);
     padding: 5px 12px;
     border-radius: 20px;
     margin-bottom: 15px;
@@ -122,17 +124,24 @@ body {
     background-color: #ff1e1e;
     border-radius: 50%;
     box-shadow: 0 0 8px #ff1e1e;
+    animation: pulso 2s infinite;
+}
+
+@keyframes pulso {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 30, 30, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 30, 30, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 30, 30, 0); }
 }
 
 .panel-perfil h1 {
-    font-size: 2.4em;
+    font-size: 2.2em;
     margin: 0 0 12px 0;
     color: #ff1e1e;
     text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
 }
 
 .bio {
-    color: #bbbbbb;
+    color: #cccccc;
     font-size: 0.95em;
     line-height: 1.6;
     margin-bottom: 25px;
@@ -159,6 +168,12 @@ body {
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 0.85em;
+    transition: background 0.2s, color 0.2s;
+}
+
+.lista-skills span:hover {
+    background: rgba(255, 30, 30, 0.25);
+    color: #ffffff;
 }
 
 /* Columna Derecha: Proyectos */
@@ -166,14 +181,14 @@ body {
     flex: 2;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 28px;
 }
 
 .titulo-seccion {
     font-size: 1.3em;
     letter-spacing: 3px;
     color: #ffffff;
-    margin: 0 0 10px 0;
+    margin: 0 0 5px 0;
 }
 
 .titulo-seccion span {
@@ -181,11 +196,11 @@ body {
 }
 
 .proyecto-card {
-    background: linear-gradient(145deg, rgba(18, 2, 2, 0.9), rgba(8, 8, 8, 0.95));
+    background: linear-gradient(145deg, rgba(18, 2, 2, 0.92), rgba(8, 8, 8, 0.96));
     border: 1px solid rgba(255, 30, 30, 0.35);
     border-radius: 16px;
     padding: 30px;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     position: relative;
     overflow: hidden;
 }
@@ -217,7 +232,7 @@ body {
 .numero {
     font-size: 1.8em;
     font-weight: 900;
-    color: rgba(255, 30, 30, 0.35);
+    color: rgba(255, 30, 30, 0.4);
 }
 
 .motor-tag {
@@ -241,10 +256,67 @@ body {
 .proyecto-card p {
     color: #cccccc;
     line-height: 1.6;
-    margin: 0 0 25px 0;
+    margin: 0 0 20px 0;
 }
 
-/* Botón moderno */
+/* Portada del video de YouTube */
+.video-thumbnail {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 30, 30, 0.35);
+    margin-bottom: 22px;
+    background-color: #0d0202;
+}
+
+.video-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, filter 0.35s ease;
+    filter: brightness(0.85);
+}
+
+.video-thumbnail:hover img {
+    transform: scale(1.04);
+    filter: brightness(1);
+}
+
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 30, 30, 0.9);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4em;
+    padding-left: 4px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.video-thumbnail:hover .play-overlay {
+    transform: translate(-50%, -50%) scale(1.12);
+    background: #ff1e1e;
+}
+
+/* Contenedor de botones */
+.card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Botón Google Drive */
 .boton-proyecto {
     display: inline-flex;
     align-items: center;
@@ -253,34 +325,62 @@ body {
     color: #050505;
     font-weight: bold;
     text-decoration: none;
-    padding: 12px 24px;
+    padding: 12px 22px;
     border-radius: 8px;
     font-size: 0.95em;
-    transition: all 0.25s;
+    transition: background-color 0.25s, box-shadow 0.25s, gap 0.25s;
 }
 
 .boton-proyecto:hover {
     background-color: #ff4d4d;
     box-shadow: 0 0 20px rgba(255, 30, 30, 0.8);
-    gap: 15px;
+    gap: 14px;
+}
+
+/* Botón YouTube */
+.boton-youtube {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 30, 30, 0.12);
+    color: #ff6666;
+    border: 1px solid #ff1e1e;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: all 0.25s;
+}
+
+.boton-youtube:hover {
+    background-color: #ff1e1e;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(255, 30, 30, 0.6);
 }
 
 /* Footer */
 .footer-contacto {
-    margin-top: 40px;
+    margin-top: 20px;
     padding-top: 25px;
     border-top: 1px solid rgba(255, 30, 30, 0.2);
     color: #888888;
     font-size: 0.9em;
+    line-height: 1.6;
 }
 
 /* Adaptación automática para celulares */
 @media (max-width: 850px) {
     .layout-principal {
         flex-direction: column;
+        margin: 30px auto;
+        gap: 35px;
     }
     .panel-perfil {
         position: static;
         max-width: 100%;
+    }
+    .navbar {
+        padding: 15px 5%;
     }
 }
